@@ -87,9 +87,6 @@ document.getElementById("closeInfo").addEventListener("click", () => {
 })
 
 
-document.getElementById("showMore").addEventListener("click", () => {
-
-});
 
 
 window.addEventListener("scroll", () => {
