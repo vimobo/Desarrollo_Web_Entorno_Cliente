@@ -100,8 +100,43 @@ document.getElementById("expirationMonth").addEventListener("click", (event) => 
     let target = event.target;
     let value = target.value;
 
-        console.log(target);
+        console.log(value);
 
-    document.getElementById("cardHolderShow").textContent = value;
+    document.getElementById("expirationShowMonth").textContent = value  + "/";
 })
 
+
+document.getElementById("expirationYear").addEventListener("click", (event) => {
+
+    let target = event.target;
+    let value = target.value;
+
+        console.log(value);
+
+    document.getElementById("expirationShowYear").textContent = value ;
+})
+
+document.getElementById("cvv").addEventListener("focus", (event) => {
+
+   /* let target = event.target;
+    let value = target.value;
+
+    if (!validateNumber(value)) {
+        document.getElementById("cvvShowError").textContent = "Introduce nombre válido";
+    }
+    else {
+        document.getElementById("cvvShowError").textContent = "";
+    }
+
+    if (comprobarNombre(value)) {
+        target.style.border = "1px solid green";
+    }
+    else {
+        target.style.border =  "1px solid #cbd3df";
+    }
+*/
+    document.getElementById("card").classList.add("reverse");
+    document.getElementById("cardBack").classList.add("reverse");
+
+    document.getElementById("cvv").textContent = value;
+})

@@ -97,7 +97,31 @@ button:hover {
     background-position: center;
     background-repeat: no-repeat;
 }
+#card.reverse {
+    display: none;
+    background-color: #1955c5;
+    
+}
 
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    backface-visibility: hidden;
+}
+
+.card-front {
+    background-image: url("https://blaqcards.com/cdn/shop/files/PLAIN-CARD.png?v=1703206122&width=1445");
+    background-position: center;
+    background-size: cover;
+}
+
+.card-back {
+    background-color: #1955c5;
+    transform: rotateY(180deg);
+}
 .cardTitle {
     font-size: 0.5em;
     color: #70d1e7;
