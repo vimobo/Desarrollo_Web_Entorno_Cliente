@@ -37,10 +37,12 @@ function printMovies(movies) {
 
 function serachMovies() {
     content = document.getElementById("search").value;
+    showPreload();
     fetch("https://www.omdbapi.com/?i=tt3896198&s=" + content + "=&apikey=" + apiKey)
         .then(data => data.json())
         .then(data => {
             deleteMovies();
+            hidePreload();
             printMovies(data);
         });
 }
@@ -87,7 +89,15 @@ document.getElementById("closeInfo").addEventListener("click", () => {
 })
 
 
+const preload = document.getElementById("preload");
 
+function showPreload() {
+    preload.style.display = "block";
+}
+
+function hidePreload() {
+    preload.style.display = "none";
+}
 
 window.addEventListener("scroll", () => {
 
@@ -97,11 +107,12 @@ window.addEventListener("scroll", () => {
 
     if (scrollTop + windowHeight >= documentHeight - 10) {
         fetch("https://www.omdbapi.com/?i=tt3896198&s=" + content + "=&apikey=" + apiKey + "&page=" + pageCount)
+            .then(showPreload())
             .then(data => data.json())
             .then(data => {
                 pageCount++;
-                printMovies(data);
-            });
+                printMovies(data)
+                hidePreload();
+            })
     }
-
 });

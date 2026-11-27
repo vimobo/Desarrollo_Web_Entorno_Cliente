@@ -58,41 +58,56 @@ let colors = {
     ]
 }
 
+let colorsArray;
 
-colors['colors'].forEach(color => {
+function importF() {
+    fetch('./objects.json')
+        .then(response => response.json())
+        .then(data => {
+            console.log(data["colors"]);
+            cuandoEstaDentro(data["colors"])
+        });
+}
+
+importF();
+
+function cuandoEstaDentro(array) {
+
+    array.forEach(color => {
 
 
-    let divColor = document.createElement("div");
-    divColor.style.backgroundColor = color.code.hex;
-    divColor.classList.add("card");
+        let divColor = document.createElement("div");
+        divColor.style.backgroundColor = color.code.hex;
+        divColor.classList.add("card");
 
-    let subDiv = document.createElement("div");
-    let subDiv2 = document.createElement("div");
+        let subDiv = document.createElement("div");
+        let subDiv2 = document.createElement("div");
 
-    let h1 = document.createElement("h1");
-    h1.textContent = color.color;
-    subDiv.appendChild(h1);
+        let h1 = document.createElement("h1");
+        h1.textContent = color.color;
+        subDiv.appendChild(h1);
 
-    let p1 = document.createElement("p");
-    p1.textContent = color.category;
-    subDiv.appendChild(p1);
+        let p1 = document.createElement("p");
+        p1.textContent = color.category;
+        subDiv.appendChild(p1);
 
-    let p2 = document.createElement("p");
-    p2.textContent = color.type;
-    subDiv.appendChild(p2);
+        let p2 = document.createElement("p");
+        p2.textContent = color.type;
+        subDiv.appendChild(p2);
 
-    let p3 = document.createElement("p");
-    p3.textContent = color.code.rgba;
-    subDiv2.appendChild(p3);
+        let p3 = document.createElement("p");
+        p3.textContent = color.code.rgba;
+        subDiv2.appendChild(p3);
 
-    let p4 = document.createElement("p");
-    p4.textContent = color.code.hex;
-    subDiv2.appendChild(p4);
+        let p4 = document.createElement("p");
+        p4.textContent = color.code.hex;
+        subDiv2.appendChild(p4);
 
-    divColor.appendChild(subDiv);
-    divColor.appendChild(subDiv2)
+        divColor.appendChild(subDiv);
+        divColor.appendChild(subDiv2)
 
-    display.appendChild(divColor);
-});
+        display.appendChild(divColor);
+    });
 
+}
 

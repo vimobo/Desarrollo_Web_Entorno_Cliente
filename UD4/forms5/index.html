@@ -66,7 +66,7 @@
 
             <div class="inputDiv cvv">
                 <label for="cvv">CVV</label>
-                <input type="password" id="cvv" maxlength="4">
+                <input type="text" id="cvv" maxlength="4">
             </div>
 
         </div>
@@ -77,20 +77,28 @@
 
     <div id="card">
         <h3>VISA</h3>
-        <p id="cardNumberShow">**** **** **** ****</p>
-        <div id="divdiv">
-            <div>
+        <div id="cardBack">
+            <p id="cvvShow">001</p>
+        </div>
+        <div id="cardFront">
 
-                <p class="cardTitle">Holder</p>
-                <p id="cardHolderShow">Vicen Mobo</p>
-                <p id="cardHolderShowError" class="error"></p>
-            </div>
-            <div>
-                <p class="cardTitle">Exiry Date</p>
-                <p id="expirationShow">1/1</p>
+            <p id="cardNumberShow">**** **** **** ****</p>
+            <div id="divdiv">
+                <div>
+                    
+                    <p class="cardTitle">Holder</p>
+                    <p id="cardHolderShow">Vicen Mobo</p>
+                    <p id="cardHolderShowError" class="error"></p>
+                </div>
+                <div>
+                    <p class="cardTitle">Exiry Date</p>
+                    <p id="expirationShowMonth">00/</p>
+                    <p id="expirationShowYear">2000</p>
+                </div>
             </div>
         </div>
     </div>
+    <div id="card" class="">
 
 </body>
 
