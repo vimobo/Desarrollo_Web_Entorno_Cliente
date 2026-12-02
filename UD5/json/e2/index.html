@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Colors Maquetation</title>
+    <title>Movies OMDb API</title>
     <script type="module" defer src="./index.js"></script>
     <link rel="stylesheet" href="./style.css">
 </head>
@@ -14,8 +14,19 @@
     <label for="search">Search for a movie</label>
     <input type="text" name="search" id="search">
     <input id="submit" type="submit" name="submit">
+    <div id="filterDiv">
+        <button id="movieFilter">movie</button>
+        <button id="seriesFilter">series</button>
+    </div>
+
+
+    <div id="totalResults">
+        <p id="totalResultsP"></p>
+    </div>
+
     <div id="movies">
     </div>
+
 
     <div id="preload">
         <img src="https://www.enworld.org/media/loading-gif-gif.111398/full" alt="">
