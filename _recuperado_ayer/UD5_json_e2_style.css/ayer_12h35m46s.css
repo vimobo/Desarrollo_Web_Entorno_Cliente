@@ -1,0 +1,33 @@
+
+function printMovies(movies) {
+
+    if (!movies.Search) return;
+
+    movies.Search.forEach(movie => {
+
+        let card = document.createElement("div");
+        card.classList.add("card");
+
+        let movieImg = document.createElement("img");
+
+        movieImg.src = movie.Poster;
+
+        movieImg.onerror = () => {
+            movieImg.onerror = null;
+
+            movieImg.src = "https://i.pinimg.com/736x/f3/0f/0c/f30f0cabd564ed9cb848c9b416fd9c07.jpg";
+
+            let noImgTitle = document.createElement("p");
+            noImgTitle.textContent = movie.Title;
+            noImgTitle.className = "noImgTitle";
+
+            card.appendChild(noImgTitle);
+        };
+
+        card.appendChild(movieImg);
+
+        card.id = movie.Title;
+
+        moviesDiv.appendChild(card);
+    });
+}

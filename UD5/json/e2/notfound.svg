@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" role="img" aria-label="404 Not Found">
+    <rect width="300" height="450" fill="#252525"/>
+    <rect x="16" y="16" width="268" height="418" rx="10" fill="none" stroke="#3d3d3d" stroke-width="2" stroke-dasharray="10 8"/>
+
+    <g transform="translate(105 80)" fill="none" stroke="#777" stroke-width="4" stroke-linejoin="round">
+        <rect x="0" y="0" width="90" height="70" rx="8"/>
+        <path d="M0 18h90M0 52h90M22 0v70M68 0v70"/>
+    </g>
+
+    <text x="150" y="255" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="88" font-weight="bold" fill="#e50914">404</text>
+    <text x="150" y="300" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" letter-spacing="4" fill="#f5f5f5">NOT FOUND</text>
+    <text x="150" y="332" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#888">Poster unavailable</text>
+</svg>

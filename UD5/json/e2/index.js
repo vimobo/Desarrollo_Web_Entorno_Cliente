@@ -5,6 +5,9 @@ let content = "";
 let pageCount = 2;
 let isFull = false;
 let filter = "";
+let favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
+localStorage.setItem("favorites", JSON.stringify(favorites));
+
 
 let moviesDiv = document.getElementById("movies");
 
@@ -15,31 +18,55 @@ function deleteMovies() {
 function printMovies(movies) {
 
     movies['Search'].forEach(movie => {
-        let card = document.createElement("div");
-        card.classList.add("card");
 
-        let movieImg = document.createElement("img");
-        movieImg.src = movie.Poster;
-        movieImg.onerror = () => {
-
-            movieImg.src = "https://i.pinimg.com/736x/f3/0f/0c/f30f0cabd564ed9cb848c9b416fd9c07.jpg";
-            let noImgTitle = document.createElement("p");
-            noImgTitle.textContent = movie.Title;
-            noImgTitle.className = "noImgTitle";
-            card.appendChild(noImgTitle);
-
-        }
-
-        card.appendChild(movieImg)
-        card.id = movie.Title;
-        moviesDiv.appendChild(card);
-
+        printMovie(movie);
     });
 }
 
+function printMovie(movie) {
+    let card = document.createElement("div");
+    card.classList.add("card");
+
+    let movieImg = document.createElement("img");
+    movieImg.src = movie.Poster;
+    movieImg.className = "poster";
+    movieImg.onerror = () => {
+
+        movieImg.src = "./notfound.svg";
+        let noImgTitle = document.createElement("p");
+        noImgTitle.textContent = movie.Title;
+        noImgTitle.className = "noImgTitle";
+        card.appendChild(noImgTitle);
+
+
+    }
+
+
+    let favButton = document.createElement("img");
+    favButton.className = "favButton";
+    favButton.src = "https://images.icon-icons.com/1380/PNG/512/emblemfavorite_93504.png";
+
+
+    card.appendChild(favButton)
+
+    card.appendChild(movieImg)
+    card.id = movie.Title;
+    moviesDiv.appendChild(card);
+
+    if (favorites.indexOf(movie.Title) != -1)
+        invertFavColor(favButton);
+        
+    console.log(favorites.indexOf(movie.Title))
+    console.log(favorites);
+    console.log(movie.Title);
+
+}
 
 function serachMovies() {
     content = document.getElementById("search").value;
+    pageCount = 2;
+    isFull = false;
+    searching = true;
 
 
 
@@ -51,9 +78,12 @@ function serachMovies() {
             deleteMovies();
             hidePreload();
 
-            document.getElementById("totalResultsP").textContent =  data.totalResults + " Results";
+            document.getElementById("totalResultsP").textContent = data.totalResults + " Results";
 
             printMovies(data);
+        })
+        .finally(() => {
+            searching = false;
         });
 }
 
@@ -84,14 +114,18 @@ document.getElementById("submit").addEventListener("click", () => {
 })
 
 document.getElementById("movies").addEventListener("click", (event) => {
-    let target = event.target;
-    let card = target.closest(".card");
 
-    fetch("https://www.omdbapi.com/?i=tt3896198&t=" + card.id + "=&apikey=" + apiKey + filter)
-        .then(data => data.json())
-        .then(data => {
-            printDetails(data);
-        });
+    if (event.target.className == "poster") {
+
+        let target = event.target;
+        let card = target.closest(".card");
+
+        fetch("https://www.omdbapi.com/?i=tt3896198&t=" + card.id + "=&apikey=" + apiKey + filter)
+            .then(data => data.json())
+            .then(data => {
+                printDetails(data);
+            });
+    }
 })
 
 document.getElementById("closeInfo").addEventListener("click", () => {
@@ -117,15 +151,21 @@ window.addEventListener("scroll", () => {
     const windowHeight = window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
 
-    if (scrollTop + windowHeight >= documentHeight - 50 && !searching) {
+    if (scrollTop + windowHeight >= documentHeight - 50 && !searching && !isFull) {
         searching = true;
+        showPreload();
         fetch("https://www.omdbapi.com/?i=tt3896198&s=" + content + "=&apikey=" + apiKey + "&page=" + pageCount + filter)
-            .then(showPreload())
             .then(data => data.json())
             .then(data => {
-                pageCount++;
+                if (data.Search) {
+                    pageCount++;
+                    printMovies(data);
+                } else {
+                    isFull = true;
+                }
+            })
+            .finally(() => {
                 hidePreload();
-                printMovies(data);
                 searching = false;
             })
     }
@@ -154,14 +194,28 @@ function changeColorGreen(target) {
 }
 
 function changeColorWhite(target) {
-    target.style.backgroundColor = "white";
+    target.style.backgroundColor = "";
 }
 
 document.getElementById("filterDiv").addEventListener("click", (e) => {
 
     let childs = document.getElementById("filterDiv").children;
 
+
+    if (e.target.id == "favoritesFilter" && e.target.style.backgroundColor == "green") {
+        serachMovies();
+        changeColorWhite(e.target);
+        return;
+    }
+    else if (e.target.id == "favoritesFilter") {
+        printFavorites();
+        changeColorGreen(e.target);
+        return;
+       
+    }
+
     Array.from(childs).forEach(child => changeColorWhite(child));
+
 
     if (e.target.id != "filterDiv")
         applyFilters(e.target);
@@ -173,3 +227,53 @@ document.getElementById("search").addEventListener("keyup", (e) => {
         serachMovies();
     }
 });
+
+
+function saveFavorite(id) {
+
+    //onsole.log(favorites);
+    let jsonId = id;
+    favorites = JSON.parse(localStorage.getItem("favorites"));
+
+    if (favorites.indexOf(jsonId) == -1) {
+        favorites.push(jsonId);
+    }
+    else {
+        favorites.splice(favorites.indexOf(jsonId), 1);
+    }
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+}
+
+
+document.getElementById("movies").addEventListener("click", (e) => {
+
+    if (e.target.className == "favButton") {
+        invertFavColor(e.target)
+        let card = e.target.closest(".card");
+        saveFavorite(card.id);
+    }
+})
+
+function printFavorites() {
+
+    deleteMovies();
+    favorites = JSON.parse(localStorage.getItem("favorites"));
+    console.log(favorites)
+    favorites.forEach(fav => {
+
+        fetch("https://www.omdbapi.com/?i=tt3896198" + "=&apikey=" + apiKey + "&t=" + fav)
+            .then(data => data.json())
+            .then(data => {
+                console.log(data);
+                printMovie(data);
+            });
+    })
+}
+
+
+function invertFavColor(target) {
+    if (target.style.filter != "invert(100%)")
+        target.style.filter = "invert(100%)"
+    else
+        target.style.filter = "invert(0%)"
+}
