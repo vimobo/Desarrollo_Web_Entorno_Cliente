@@ -30,6 +30,7 @@ function printMovie(movie) {
     let movieImg = document.createElement("img");
     movieImg.src = movie.Poster;
     movieImg.className = "poster";
+
     movieImg.onerror = () => {
 
         movieImg.src = "./notfound.svg";
@@ -37,15 +38,11 @@ function printMovie(movie) {
         noImgTitle.textContent = movie.Title;
         noImgTitle.className = "noImgTitle";
         card.appendChild(noImgTitle);
-
-
     }
-
 
     let favButton = document.createElement("img");
     favButton.className = "favButton";
     favButton.src = "https://images.icon-icons.com/1380/PNG/512/emblemfavorite_93504.png";
-
 
     card.appendChild(favButton)
 
@@ -68,6 +65,8 @@ function serachMovies() {
     isFull = false;
     searching = true;
 
+    if(content.length < 3)
+        return;
 
 
     showPreload();
@@ -151,7 +150,9 @@ window.addEventListener("scroll", () => {
     const windowHeight = window.innerHeight;
     const documentHeight = document.documentElement.scrollHeight;
 
-    if (scrollTop + windowHeight >= documentHeight - 50 && !searching && !isFull) {
+    if (scrollTop + windowHeight >= documentHeight - 50 
+        && !searching && !isFull 
+        && document.getElementById("favoritesFilter").style.backgroundColor != "green") {
         searching = true;
         showPreload();
         fetch("https://www.omdbapi.com/?i=tt3896198&s=" + content + "=&apikey=" + apiKey + "&page=" + pageCount + filter)
@@ -234,13 +235,15 @@ function saveFavorite(id) {
     //onsole.log(favorites);
     let jsonId = id;
     favorites = JSON.parse(localStorage.getItem("favorites"));
-
+    
     if (favorites.indexOf(jsonId) == -1) {
         favorites.push(jsonId);
     }
     else {
         favorites.splice(favorites.indexOf(jsonId), 1);
     }
+
+
     localStorage.setItem("favorites", JSON.stringify(favorites));
 }
 
@@ -268,6 +271,9 @@ function printFavorites() {
                 printMovie(data);
             });
     })
+
+    document.getElementById("totalResultsP").textContent = favorites.length + " Results"
+    
 }
 
 
